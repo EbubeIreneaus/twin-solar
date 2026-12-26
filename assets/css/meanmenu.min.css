@@ -12,7 +12,7 @@ a.meanmenu-reveal{display:none}
 .mean-container a.meanmenu-reveal span{display:block;background:#fff;height:3px;margin-top:3px}
 .mean-container .mean-nav{float:left;width:100%;background:#0c1923}
 .mean-container .mean-nav ul{padding:0;margin:0;width:100%;list-style-type:none}
-.mean-container .mean-nav ul li {
+  .mean-container .mean-nav ul li {
   background: #f8f8f8;
   float: left;
   position: relative;
@@ -119,13 +119,30 @@ a.meanmenu-reveal{display:none}
 .mean-container a.meanmenu-reveal:hover span {
   background: #fff;
 }
-.mean-container .mean-bar::before {
+/*.mean-container .mean-bar::before {
     color: #fff;
-    content: "Solar Panel ";
+    content: "";
+    background-image: url(../images/logo-tr.webp);
+    display: inline-block;
     font-size: 28px;
     font-weight: 600;
     left: 10px;
     position: absolute;
     top: 18px;
 }
-
+*/
+.mean-container .mean-bar::before {
+  color: #fff;
+  content: " ";
+  background-image: url(../images/logo-tr.webp);
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: left center;
+  display: inline-block;
+  padding-left: 45px; /* Adjust based on logo width */
+  width: 150px;
+  height: 49px;
+  left: 10px;
+  position: absolute;
+  top: 10px;
+}

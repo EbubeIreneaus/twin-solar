@@ -444,7 +444,7 @@ a.handbag:before {
 ===================================================*/
 
 .slider-section {
-    background: url(../images/slider/slider-bg.jpg);
+    background: url(../images/slider/slider-1.webp);
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
@@ -453,7 +453,8 @@ a.handbag:before {
 }
 
 .slider-section.style-three {
-    background: url(../images/slider/slider3.jpg);
+    background: url(../images/slider/slider-bg.webp);
+    background-position: center;
 
 }
 
@@ -1490,9 +1491,10 @@ a.active {
 
 .call-do-action-section {
     padding: 120px 0 120px;
-    background: url(../images/resource/call-do-bg.jpg);
+    background: url(../images/resource/calll-do-bg.webp);
     background-size: cover;
     background-repeat: no-repeat;
+    background-position: center;
     height: 800px;
     margin-bottom: -330px;
 }
@@ -1502,29 +1504,6 @@ a.active {
     top: 64px;
 }
 
-.video-icon a {
-    height: 105px;
-    width: 105px;
-    background: #e63a27;
-    text-align: center;
-    display: inline-block;
-    line-height: 105px;
-    border-radius: 100%;
-    -webkit-animation: ripple-white 1s linear infinite;
-    animation: ripple-blue 1s linear infinite;
-    -webkit-transition: .5s;
-}
-
-.video-icon a i {
-    color: #ffffff;
-    font-size: 76px;
-}
-
-/* call do action style two */
-
-.call-do-action-section.style-two{
-    background: url(../images/resource/call-do-bg2.jpg);
-}
 
 
 /*==================================================
@@ -2607,10 +2586,10 @@ span.fill {
 }
 
 .testi-title span {
-    font-size: 20px;
+    font-size: 10px;
     line-height: 26px;
     color: #e63a27;
-    font-weight: 500;
+    font-weight: normal;
 }
 
 .testi-discription p {
@@ -4557,160 +4536,228 @@ span.flaticon-multiply i {
 
 
 
+/* ===========================
+   TWIN SOLAR LOADER
+=========================== */
 
-/*===========================
-<-- Solar Panel  Loader Css -->
-=============================*/
 .loader-wrapper {
     position: fixed;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    right: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
-    transition: 0.8s 1s ease;
-    z-index: 666;
+    background: #101827;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
 }
 
-.loader {
+.solar-loader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     position: relative;
-    display: block;
-    z-index: 201;
-    top: 50%;
-    left: 50%;
-    width: 100px;
-    height: 100px;
-    margin: -50px 0 0 -50px;
-    border-radius: 50%;
-    transition: all 1s 1s ease;
-    border: 3px solid transparent;
-    border-top-color: #e63a27;
-    -webkit-animation: spin 1.5s linear infinite;
-    -moz-animation: spin 1.5s linear infinite;
-    -o-animation: spin 1.5s linear infinite;
-    animation: spin 1.5s linear infinite;
+    animation: loaderAppear 1s ease;
 }
 
-.loader:before {
+/* SUN */
+
+.sun {
+    width: 75px;
+    height: 75px;
+    position: relative;
+    margin-bottom: 30px;
+    animation: sunFloat 3s ease-in-out infinite;
+}
+
+.sun-core {
     position: absolute;
-    content: '';
-    top: 6px;
-    left: 6px;
-    right: 6px;
-    bottom: 6px;
+    inset: 15px;
+    background: #ffbd35;
     border-radius: 50%;
-    border: 3px solid transparent;
-    border-left-color: #1c1632;
-    -webkit-animation: spin 2s linear infinite;
-    -moz-animation: spin 2s linear infinite;
-    -o-animation: spin 2s linear infinite;
-    animation: spin 2s linear infinite;
+    box-shadow: 0 0 25px rgba(255, 189, 53, 0.6),
+                0 0 55px rgba(255, 189, 53, 0.25);
 }
 
-.loader:after {
+.sun-rays {
     position: absolute;
-    content: '';
-    top: 15px;
-    left: 15px;
-    right: 15px;
-    bottom: 15px;
+    inset: 0;
+    border: 3px dashed #ffbd35;
     border-radius: 50%;
-    border: 3px solid transparent;
-    border-right-color: #fff;
-    -webkit-animation: spin 2.5s linear infinite;
-    -moz-animation: spin 2.5s linear infinite;
-    -o-animation: spin 2.5s linear infinite;
-    animation: spin 2.5s linear infinite;
+    animation: sunRotate 12s linear infinite;
 }
 
-/*/ Here the Magic /*/
+/* SOLAR PANEL */
 
-@-webkit-keyframes spin {
-    0% {
-        -webkit-transform: rotate(0deg);
-        -moz-transform: rotate(0deg);
-        -o-transform: rotate(0deg);
-        transform: rotate(0deg);
-    }
-
-    100% {
-        -webkit-transform: rotate(360deg);
-        -moz-transform: rotate(360deg);
-        -o-transform: rotate(360deg);
-        transform: rotate(360deg);
-    }
+.solar-panel {
+    width: 115px;
+    height: 65px;
+    padding: 5px;
+    background: #263d57;
+    border: 2px solid #ffbd35;
+    border-radius: 5px;
+    transform: perspective(150px) rotateX(15deg);
+    box-shadow: 0 8px 25px rgba(255, 189, 53, 0.15);
 }
 
-@-moz-keyframes spin {
-    0% {
-        -webkit-transform: rotate(0deg);
-        -moz-transform: rotate(0deg);
-        -o-transform: rotate(0deg);
-        transform: rotate(0deg);
-    }
-
-    100% {
-        -webkit-transform: rotate(360deg);
-        -moz-transform: rotate(360deg);
-        -o-transform: rotate(360deg);
-        transform: rotate(360deg);
-    }
-}
-
-@keyframes spin {
-    0% {
-        -webkit-transform: rotate(0deg);
-        -moz-transform: rotate(0deg);
-        -o-transform: rotate(0deg);
-        transform: rotate(0deg);
-    }
-
-    100% {
-        -webkit-transform: rotate(360deg);
-        -moz-transform: rotate(360deg);
-        -o-transform: rotate(360deg);
-        transform: rotate(360deg);
-    }
-}
-
-.loader-wrapper .loder-section {
-    position: fixed;
-    top: 0;
-    width: 50%;
+.panel-grid {
+    width: 100%;
     height: 100%;
-    background: #111;
-    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 3px;
 }
 
-.loader-wrapper .loder-section.left-section {
-    left: 0;
-    transition: 1s 1.4s ease;
+.panel-grid span {
+    background: linear-gradient(135deg, #2676a8, #153d65);
+    border: 1px solid rgba(255,255,255,0.15);
+    animation: panelGlow 1.5s ease-in-out infinite alternate;
 }
 
-.loader-wrapper .loder-section.right-section {
-    right: 0;
-    transition: 1s 1.4s ease;
+.panel-grid span:nth-child(2) {
+    animation-delay: .2s;
 }
 
-/*/ When page loaded /*/
-.loaded .loder-section.left-section {
-    left: -100%;
+.panel-grid span:nth-child(3) {
+    animation-delay: .4s;
 }
 
-.loaded .loder-section.right-section {
-    right: -100%;
+.panel-grid span:nth-child(4) {
+    animation-delay: .6s;
 }
+
+.panel-grid span:nth-child(5) {
+    animation-delay: .8s;
+}
+
+.panel-grid span:nth-child(6) {
+    animation-delay: 1s;
+}
+
+/* CHARGING BAR */
+
+.charging-bar {
+    width: 125px;
+    height: 4px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 10px;
+    margin-top: 28px;
+    overflow: hidden;
+}
+
+.charging-progress {
+    width: 0;
+    height: 100%;
+    background: #ffbd35;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #ffbd35;
+    animation: charging 2.5s ease-in-out infinite;
+}
+
+/* BRAND */
+
+.loader-brand {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.loader-brand h3 {
+    color: #fff;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+.loader-brand h3 span {
+    color: #ffbd35;
+}
+
+.loader-brand p {
+    color: #9ca9bb;
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-top: 8px;
+}
+
+/* ANIMATIONS */
+
+@keyframes sunRotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes sunFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes panelGlow {
+    from {
+        opacity: 0.5;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes charging {
+    0% {
+        width: 0;
+    }
+    80% {
+        width: 100%;
+    }
+    100% {
+        width: 100%;
+    }
+}
+
+@keyframes loaderAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* PAGE LOADED */
 
 .loaded .loader-wrapper {
+    opacity: 0;
     visibility: hidden;
+    pointer-events: none;
 }
 
-.loaded .loader {
-    top: -100%;
+.loaded .solar-loader {
+    transform: translateY(-30px);
     opacity: 0;
-} 
+    transition: all 0.6s ease;
+}
 
+/* MOBILE */
+
+@media (max-width: 576px) {
+    .sun {
+        width: 65px;
+        height: 65px;
+    }
+
+    .solar-panel {
+        width: 100px;
+        height: 58px;
+    }
+}
 
 
 
